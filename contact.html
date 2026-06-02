@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Contact Us – Metminec Mining & Metals</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <style>
+        /* Light Theme CSS Variables Override (if your style.css handles them) */
+        :root {
+            --lime: #8dc63f;
+            --lime-dark: #76aa33;
+            --bg-light: #ffffff;
+            --bg-panel: #f8f9fa;
+            --bg-alt: #f1f3f5;
+            --text-dark: #212529;
+            --text-muted: #6c757d;
+            --text-light: #ffffff;
+            --border-color: rgba(141,198,63,.2);
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+        }
+        
+        .page-header {
+            background: linear-gradient(135deg, rgba(248, 249, 250, 0.95) 0%, rgba(222, 226, 230, 0.9) 100%),
+                        url('https://images.unsplash.com/photo-1586864387967-d02ef85d93e8?w=1400&q=80') center/cover no-repeat;
+            padding: 6rem 0 4rem;
+            border-bottom: 3px solid var(--lime);
+            position: relative;
+        }
+        .page-header::before { 
+            content:''; 
+            position:absolute; 
+            inset:0; 
+            background-image: repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(141,198,63,.05) 80px), repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(141,198,63,.05) 80px); 
+        }
+        .page-header h1 { font-size: clamp(2.5rem,6vw,4.5rem); color: var(--text-dark); }
+        .breadcrumb { background: none; padding: 0; }
+        .breadcrumb-item a { color: var(--text-muted); }
+        .breadcrumb-item a:hover { color: var(--lime-dark); }
+        .breadcrumb-item.active { color: var(--lime-dark); font-weight: 600; }
+        .breadcrumb-item + .breadcrumb-item::before { color: var(--text-muted); }
+
+        .section-label { font-family:'Barlow Condensed',sans-serif; font-size:.75rem; font-weight:600; letter-spacing:.3em; text-transform:uppercase; color:var(--lime-dark); margin-bottom:.75rem; display:flex; align-items:center; gap:10px; }
+        .section-label::before { content:''; width:30px; height:2px; background:var(--lime-dark); flex-shrink:0; }
+
+        /* CONTACT INFO CARDS */
+        .contact-cards { background: var(--bg-alt); padding: 4rem 0; border-bottom: 1px solid rgba(141,198,63,.1); }
+        .info-card { background: var(--bg-light); border: 1px solid rgba(0,0,0,.08); border-top: 3px solid var(--lime); padding: 2rem; text-align: center; height: 100%; transition: all .4s; box-shadow: 0 4px 12px rgba(0,0,0,.03); }
+        .info-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,.07); border-color: var(--lime); }
+        .info-icon { width: 70px; height: 70px; background: rgba(141,198,63,.1); border: 1px solid rgba(141,198,63,.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem; transition: all .3s; }
+        .info-card:hover .info-icon { background: var(--lime); }
+        .info-icon i { color: var(--lime-dark); font-size: 1.4rem; transition: color .3s; }
+        .info-card:hover .info-icon i { color: var(--text-light); }
+        .info-card h5 { font-size: 1rem; letter-spacing: .1em; margin-bottom: .5rem; color: var(--text-dark); }
+        .info-card p { font-size: .88rem; margin: 0; color: var(--text-muted); }
+        .info-card a { color: var(--text-dark); transition: color .3s; text-decoration: none; }
+        .info-card a:hover { color: var(--lime-dark); }
+
+        /* CONTACT FORM SECTION */
+        .contact-main { background: var(--bg-light); }
+        .form-panel { background: var(--bg-panel); border: 1px solid rgba(0,0,0,.05); padding: 2.5rem; box-shadow: 0 4px 20px rgba(0,0,0,.02); }
+        .form-panel h3 { font-size: 1.8rem; margin-bottom: .5rem; color: var(--text-dark); }
+        .form-panel p { color: var(--text-muted); }
+        .form-divider { width: 50px; height: 3px; background: var(--lime); margin-bottom: 1.5rem; }
+        .contact-form .form-label { font-family: 'Barlow Condensed', sans-serif; font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--text-dark); margin-bottom: .4rem; }
+        
+        .contact-form .form-control,
+        .contact-form .form-select {
+            background: var(--bg-light);
+            border: 1px solid #ced4da;
+            color: var(--text-dark);
+            border-radius: 2px;
+            height: 52px;
+            font-size: .9rem;
+            transition: border-color .3s, box-shadow .3s;
+        }
+        .contact-form textarea.form-control { height: 130px; }
+        .contact-form .form-control:focus,
+        .contact-form .form-select:focus { background: var(--bg-light); border-color: var(--lime-dark); box-shadow: 0 0 0 3px rgba(141,198,63,.15); color: var(--text-dark); outline: none; }
+        .contact-form .form-control::placeholder { color: var(--text-muted); opacity: 0.6; }
+        
+        .btn-primary-custom { background:var(--lime); color:#121f3a; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:.85rem; letter-spacing:.15em; text-transform:uppercase; padding:16px 36px; border:2px solid var(--lime); border-radius:2px; transition:all .3s; display:inline-block; cursor:pointer; text-decoration: none; }
+        .btn-primary-custom:hover { background:transparent; color:var(--lime-dark); border-color: var(--lime-dark); }
+
+        /* MAP SECTION */
+        .map-panel { position: relative; height: 100%; min-height: 400px; border: 1px solid rgba(0,0,0,.08); }
+        .map-panel iframe { width: 100%; height: 100%; min-height: 400px; border: none; filter: grayscale(0.2) contrast(1.1); }
+        .map-overlay-info {
+            position: absolute;
+            top: 20px; left: 20px;
+            background: var(--bg-light);
+            border: 1px solid rgba(0,0,0,.1);
+            border-left: 3px solid var(--lime-dark);
+            padding: 1.25rem 1.5rem;
+            min-width: 220px;
+            z-index: 10;
+            box-shadow: 0 4px 15px rgba(0,0,0,.08);
+        }
+        .map-overlay-info h6 { font-size: .85rem; letter-spacing: .1em; margin-bottom: .75rem; color: var(--text-dark); }
+        .map-detail { display: flex; align-items: flex-start; gap: 8px; font-size: .82rem; margin-bottom: .4rem; color: var(--text-muted); }
+        .map-detail i { color: var(--lime-dark); margin-top: 3px; flex-shrink: 0; font-size: .75rem; }
+
+        /* OFFICES */
+        .offices-section { background: var(--bg-alt); padding: 4rem 0; }
+        .offices-section h2 { color: var(--text-dark); }
+        .office-card { background: var(--bg-light); border: 1px solid rgba(0,0,0,.06); padding: 1.75rem; transition: all .3s; height: 100%; box-shadow: 0 2px 8px rgba(0,0,0,.02); }
+        .office-card:hover { border-color: var(--lime); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.05); }
+        .office-card h5 { font-size: 1rem; letter-spacing: .1em; margin-bottom: 1rem; color: var(--text-dark); }
+        .office-detail { display: flex; gap: 10px; margin-bottom: .6rem; font-size: .85rem; align-items: flex-start; color: var(--text-muted); }
+        .office-detail i { color: var(--lime-dark); flex-shrink: 0; margin-top: 3px; font-size: .8rem; }
+        .office-badge { display: inline-block; background: var(--lime); color: #121f3a; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: .65rem; letter-spacing: .15em; text-transform: uppercase; padding: 3px 10px; border-radius: 2px; margin-bottom: 1rem; }
+
+        /* FAQ */
+        .faq-section { background: var(--bg-light); padding: 5rem 0; }
+        .faq-section h2 { color: var(--text-dark); }
+        .faq-section p { color: var(--text-muted); }
+        .accordion-item { background: var(--bg-panel); border: 1px solid rgba(0,0,0,.08); border-radius: 2px !important; margin-bottom: .75rem; overflow: hidden; }
+        .accordion-button { background: var(--bg-panel); color: var(--text-dark); font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: .95rem; letter-spacing: .05em; border-radius: 2px !important; }
+        .accordion-button:not(.collapsed) { background: rgba(141,198,63,.1); color: var(--text-dark); box-shadow: none; border-bottom: 1px solid rgba(141,198,63,.2); }
+        .accordion-button::after { filter: brightness(0.2); }
+        .accordion-button:focus { box-shadow: 0 0 0 3px rgba(141,198,63,.2); }
+        .accordion-body { background: var(--bg-panel); color: var(--text-muted); font-size: .9rem; padding-top: 0.75rem; }
+
+        /* FOOTER */
+        .footer { background: #f8f9fa; border-top: 3px solid var(--lime); color: var(--text-dark); }
+        .footer h5 { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:.75rem; letter-spacing:.2em; text-transform:uppercase; color:var(--lime-dark); margin-bottom:1.5rem; padding-bottom:.75rem; border-bottom:1px solid rgba(0,0,0,.08); }
+        .footer p, .footer small { color: var(--text-muted); font-size:.88rem; }
+        .footer-contact { display:flex; align-items:flex-start; gap:10px; margin-bottom:.75rem; font-size:.88rem; color: var(--text-muted); }
+        .footer-contact i { color:var(--lime-dark); margin-top:3px; flex-shrink:0; }
+        .footer-social a { display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; border:1px solid #ced4da; border-radius:2px; color:var(--text-muted); transition:all .3s; font-size:.8rem; background: var(--bg-light); text-decoration: none; }
+        .footer-social a:hover { background:var(--lime); color:#121f3a; border-color:var(--lime); }
+        .footer-links a { display:block; color:var(--text-muted); font-size:.88rem; margin-bottom:.5rem; transition:all .3s; padding-left:1rem; position:relative; text-decoration: none; }
+        .footer-links a::before { content:'›'; position:absolute; left:0; color:var(--lime-dark); }
+        .footer-links a:hover { color:var(--lime-dark); padding-left:1.4rem; }
+        .gallery-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; }
+        .gallery-grid img { width:100%; height:70px; object-fit:cover; filter:saturate(.6); transition:filter .3s; border: 1px solid rgba(0,0,0,.05); }
+        .gallery-grid img:hover { filter:saturate(1.2); }
+        .newsletter-input { background:var(--bg-light); border:1px solid #ced4da; color:var(--text-dark); border-radius:2px 0 0 2px; height:48px; padding:0 1rem; width:calc(100% - 90px); }
+        .newsletter-input:focus { outline:none; border-color:var(--lime-dark); }
+        .newsletter-btn { width:90px; height:48px; background:var(--lime); color:#121f3a; border:none; border-radius:0 2px 2px 0; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:.75rem; letter-spacing:.1em; text-transform:uppercase; cursor:pointer; transition:background .3s; }
+        .newsletter-btn:hover { background:var(--lime-dark); color: white; }
+        .copyright-bar { border-top:1px solid rgba(0,0,0,.06); padding:1.5rem 0; font-size:.82rem; color:var(--text-muted); }
+        .copyright-bar a { color:var(--lime-dark); text-decoration: none; }
+        .copyright-bar a:hover { text-decoration: underline; }
+
+        .back-to-top { position:fixed; bottom:2rem; right:2rem; width:44px; height:44px; background:var(--lime); color:#121f3a; border-radius:2px; display:none; align-items:center; justify-content:center; font-size:1.1rem; z-index:999; transition:all .3s; box-shadow:0 4px 15px rgba(0,0,0,.1); }
+        .back-to-top:hover { background:var(--lime-dark); color:var(--text-light); }
+        .back-to-top.show { display:flex; }
+
+        #spinner { position:fixed; inset:0; background:var(--bg-light); display:flex; align-items:center; justify-content:center; z-index:9999; transition:opacity .5s; }
+        #spinner.hide { opacity:0; pointer-events:none; }
+        .spin-logo { font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:2.5rem; color:var(--lime-dark); letter-spacing:.15em; animation:pulse 1.2s ease-in-out infinite; }
+        @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:.3;} }
+
+        /* Success message */
+        .form-success {
+            display: none;
+            background: rgba(141,198,63,.15);
+            border: 1px solid var(--lime-dark);
+            border-radius: 2px;
+            padding: 1.25rem;
+            color: var(--lime-dark);
+            text-align: center;
+            margin-top: 1rem;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 700;
+            letter-spacing: .05em;
+        }
+        .form-success.show { display: block; }
+    </style>
+</head>
+<body>
+<div id="spinner"><div class="spin-logo">Metminec</div></div>
+
+  
+    <div class="topbar text-white d-none d-lg-block">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <span class="me-3"><i class="fa fa-map-marker-alt me-2"></i>Centurion, South Africa</span>
+                    <span class="me-3"><i class="fa fa-envelope me-2"></i>info@metminec.co.za</span>
+                    <span><i class="fa fa-phone-alt me-2"></i>+27 (0) 12 345 1065</span>
+                </div>
+                <div class="col-md-4 text-end">
+                    <a class="social-btn me-1" href="https://www.linkedin.com/company/metminec-pty-ltd/?originalSubdomain=za"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   <!-- Navbar -->
+<nav class="navbar navbar-expand-lg" id="mainNav">
+    <div class="container-fluid px-0">
+        <a href="index.html" class="navbar-brand">
+            <div>
+                <div class="brand-logo">Met<span>minec</span></div>
+                <span class="brand-tagline">Mining & Metals Specialists</span>
+            </div>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <i class="fa fa-bars"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <div class="navbar-nav ms-auto p-4 p-lg-0">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="#" class="nav-link">Services</a>
+                <a href="#" class="nav-link">Projects</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+            <a href="contact.html" class="btn-quote d-none d-lg-block">Get A Quote <i class="fa fa-arrow-right ms-2"></i></a>
+        </div>
+    </div>
+</nav>
+
+
+<!-- Page Header -->
+<div class="page-header">
+    <div class="container position-relative">
+        <div class="section-label mb-3">Get In Touch</div>
+        <h1 class="mb-3">Contact Metminec</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                <li class="breadcrumb-item"><a href="#">Company</a></li>
+                <li class="breadcrumb-item active">Contact</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<!-- Contact Cards -->
+<div class="contact-cards">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="info-card">
+                    <div class="info-icon"><i class="fa fa-map-marker-alt"></i></div>
+                    <h5>Head Office</h5>
+                    <p>Route21, 24 Victoria Link, Centurion<br>Pretoria, 0157<br>South Africa</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="info-card">
+                    <div class="info-icon"><i class="fa fa-phone-alt"></i></div>
+                    <h5>Phone & Fax</h5>
+                    <p><a href="tel:+27123451065">+27 12 345 1065</a><br><a href="tel:+27820000000">+27 82 000 0000</a> (Cell)</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="info-card">
+                    <div class="info-icon"><i class="fa fa-envelope"></i></div>
+                    <h5>Email</h5>
+                    <p><a href="mailto:info@metminec.co.za">info@metminec.co.za</a><br><a href="mailto:projects@metminec.co.za">projects@metminec.co.za</a><br><a href="mailto:hr@metminec.co.za">hr@metminec.co.za</a></p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="info-card">
+                    <div class="info-icon"><i class="far fa-clock"></i></div>
+                    <h5>Business Hours</h5>
+                    <p>Mon – Thu: 07:30 – 17:00<br>Fri: 07:30 – 16:00<br>Sat – Sun: Closed</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Contact Form + Map -->
+<section class="contact-main py-5">
+    <div class="container">
+        <div class="row g-0">
+            <div class="col-lg-6">
+                <div class="form-panel">
+                    <div class="section-label">Send A Message</div>
+                    <h3>Feel Free To Contact Us</h3>
+                    <div class="form-divider"></div>
+                    <p class="mb-4">Whether you need a project quote, want to discuss a technical challenge, or are exploring a partnership, our team is ready to help.</p>
+                    <div class="contact-form">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Your Name *</label>
+                                <input type="text" class="form-control" placeholder="Full name" id="contactName">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Email Address *</label>
+                                <input type="email" class="form-control" placeholder="your@email.com" id="contactEmail">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" placeholder="+27 xx xxx xxxx">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Company</label>
+                                <input type="text" class="form-control" placeholder="Your company name">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Subject *</label>
+                                <input type="text" class="form-control" placeholder="How can we help?">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Service Required</label>
+                                <select class="form-select">
+                                    <option value="">Select a service</option>
+                                    <option>Mining Engineering</option>
+                                    <option>Metallurgy & Processing</option>
+                                    <option>Exploration & Geology</option>
+                                    <option>Environmental Services</option>
+                                    <option>Health & Safety</option>
+                                    <option>Project Management</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Message *</label>
+                                <textarea class="form-control" placeholder="Describe your project or enquiry..."></textarea>
+                            </div>
+                            <div class="col-12">
+                                <button class="btn-primary-custom text-dark" id="sendBtn" onclick="handleSubmit()">
+                                    Send Message <i class="fa fa-arrow-right ms-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-success" id="formSuccess">
+                            <i class="fa fa-check-circle me-2"></i> Thank you! Your message has been sent. We'll respond within 24 hours.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="map-panel">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14327.887780671695!2d28.034757!3d-26.133!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1e950c68f0406a51%3A0x238ac9d9b1d34041!2sIllovo%2C%20Johannesburg!5e0!3m2!1sen!2sza!4v1710000000000"
+                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                    <div class="map-overlay-info">
+                        <h6>Metminec Head Office</h6>
+                        <div class="map-detail"><i class="fa fa-map-marker-alt"></i><span>Route21, 24 Victoria Link, Centurion</span></div>
+                        <div class="map-detail"><i class="fa fa-phone-alt"></i><span>+27 12 345 1065</span></div>
+                        <div class="map-detail"><i class="fa fa-envelope"></i><span>info@metminec.co.za</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- FAQ -->
+<section class="faq-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-5">
+                <div class="section-label">Common Questions</div>
+                <h2 class="mb-4">Frequently Asked Questions</h2>
+                <p>Can't find the answer you're looking for? Contact our team directly and we'll respond within 24 hours.</p>
+                <a href="mailto:info@metminec.co.za" class="btn-primary-custom mt-3 d-inline-block">Email Us Directly</a>
+            </div>
+            <div class="col-lg-7">
+                <div class="accordion" id="faqAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                What industries does Metminec serve?
+                            </button>
+                        </h2>
+                        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">We serve clients across gold, platinum group metals, chrome, coal, iron ore, manganese, base metals (copper, nickel, zinc), and industrial minerals throughout Southern Africa.</div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                How quickly can you provide a project quote?
+                            </button>
+                        </h2>
+                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">For most enquiries, we provide an initial scope and cost indication within 3–5 business days. Complex EPCM or full feasibility projects may require a preliminary scoping meeting first.</div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                Is Metminec BBBEE compliant?
+                            </button>
+                        </h2>
+                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">Yes. Metminec is a Level 2 BBBEE contributor with valid certification. We are committed to transformation and actively support skills development, enterprise development, and supplier diversity.</div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                Do you work on projects outside South Africa?
+                            </button>
+                        </h2>
+                        <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">Yes. While South Africa is our primary market, we have executed projects in Zimbabwe, Zambia, Mozambique, the DRC, and Botswana. Our team has the expertise to navigate the regulatory environments of most SADC countries.</div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                                What are Metminec's quality certifications?
+                            </button>
+                        </h2>
+                        <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">We hold ISO 9001:2015 (Quality), ISO 14001:2015 (Environmental), and ISO 45001:2018 (Health & Safety) certifications. All certificates are available on request.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+  <footer>
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4">
+                    <div class="brand-logo mb-3">Met<span>minec</span></div>
+                    <p class="small">Heavy-industry engineering excellence backing global mineral commodities trade assets and infrastructural performance frameworks.</p>
+                </div>
+                <div class="col-md-4 col-lg-3">
+                    <h4>Contact Point</h4>
+                    <div class="footer-contact">
+                        <span><i class="fa fa-map-marker-alt"></i> Route21, 24 Victoria Link, Centurion</span>
+                        <span><i class="fa fa-phone-alt"></i> +27 (0) 12 345 1065</span>
+                        <span><i class="fa fa-envelope"></i> info@metminec.co.za</span>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-2">
+                    <h4>Navigation</h4>
+                    <ul class="footer-links">
+                         <li><a href="about.html">About us</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="services.html">Services</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 col-lg-3">
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                         <li><a href="about.html">Training</a></li>
+                        <li><a href="mining-consultancy.html">Mining Consultancy</a></li>
+                        <li><a href="mining-engineering.html">Mining Engineering</a></li>
+                        <li><a href="geological-services.html">Geological Services </a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="copyright-bar">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6 text-center text-md-start">&copy; 2026 <a href="#">Metminec (Pty) Ltd</a>. All Rights Reserved.</div>
+                    <div class="col-md-6 text-center text-md-end"> Developed and Hosted by: <a href="https://www.bumbatech.co.za">Bumbatech</a></div>
+                </div>
+                 
+            </div>
+        </div>
+    </footer>
+
+<a href="#" class="back-to-top" id="backToTop"><i class="fa fa-arrow-up"></i></a>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    window.addEventListener('load', () => setTimeout(() => document.getElementById('spinner').classList.add('hide'), 400));
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 100); });
+    
+    // Quick handle stub function to fix unclosed bracket from reference code
+    function handleSubmit() {
+        event.preventDefault();
+        document.getElementById('formSuccess').classList.add('show');
+    }
+</script>
+</body>
+</html>
